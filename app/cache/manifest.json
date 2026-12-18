@@ -1,0 +1,42 @@
+{
+  "20_Rate_Card_Addendum_RC-2027-01.pdf": {
+    "sha256": "212fe7cca5e99b77e977d0523df15c1448285fb4586d3a4ecfacdc63f9f28eb6",
+    "text_file": "20_Rate_Card_Addendum_RC-2027-01.pdf.txt",
+    "method": "Tesseract OCR + human-visible correction"
+  },
+  "chat_screenshot_CL-26-0001886.png": {
+    "sha256": "95d4507cf29257fbeef3c82e1d8416733c7914272a373572a02a95bb7de48413",
+    "text_file": "chat_screenshot_CL-26-0001886.png.txt",
+    "method": "Tesseract OCR"
+  },
+  "Circular_LS-CL-2026-33_scanned.pdf": {
+    "sha256": "f7b75ec77f3a8422e10c8362e64a55bb7d4fa37171e02a3bddaca6713ee2481e",
+    "text_file": "Circular_LS-CL-2026-33_scanned.pdf.txt",
+    "method": "Tesseract OCR"
+  },
+  "fax_2026-12-11_0937.pdf": {
+    "sha256": "e38669cb5ace26690bd647305365c9c811225c11145eecb202486c3e4c1b0581",
+    "text_file": "fax_2026-12-11_0937.pdf.txt",
+    "method": "Tesseract OCR"
+  },
+  "Circular_LS-CL-2026-41_scanned.pdf": {
+    "sha256": "516fbbb9f0198b4ad6a05041971f718b68b42a400d4750f6e01c06d77256ac81",
+    "text_file": "Circular_LS-CL-2026-41_scanned.pdf.txt",
+    "method": "Tesseract OCR"
+  },
+  "Authorisation_CL-26-0002846_scan.pdf": {
+    "sha256": "09af216667de862711b5e07181a5deeaba9c5d72e62e208d8d34c93d65dbe542",
+    "text_file": "Authorisation_CL-26-0002846_scan.pdf.txt",
+    "method": "Tesseract OCR"
+  },
+  "SV-26-0002811_field_note.jpg": {
+    "sha256": "fa6a225988d087640a437f1aceba7b8abff77fbdfcf010aa5bdd5111ccfd32e9",
+    "text_file": "SV-26-0002811_field_note.jpg.txt",
+    "method": "Tesseract OCR + human-visible correction"
+  },
+  "Circular_LS-CL-2026-44_scanned.pdf": {
+    "sha256": "7a0f1345f46bbd3e40312b04177ebd4e78b6bae57c77ac5d86e068ffd3f3fe04",
+    "text_file": "Circular_LS-CL-2026-44_scanned.pdf.txt",
+    "method": "Tesseract OCR"
+  }
+}

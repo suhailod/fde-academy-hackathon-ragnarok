@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaneSure Evidence Desk</title>
+<style>
+:root{--asphalt:#24272c;--asphalt-2:#33373e;--asphalt-line:#4a4f58;--paint:#ffc72e;--paper:#f5f5f2;--card:#fff;--ink:#1d2024;--muted:#5d636c;--line:#dcdcd6;--ok:#1b6b45;--warn:#8a5a00;--stop:#a82a22}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:300px minmax(0,1fr)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--paint);outline-offset:2px}
+main :focus-visible{outline-color:#2b5fb8}
+
+.side{background:var(--asphalt);color:#f2f2ef;padding:26px 22px;display:flex;flex-direction:column;gap:24px;height:100vh;overflow:auto}
+.brand{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0}
+.brand small{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:#b9bdc4}
+.lane{height:4px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--paint) 0 26px,transparent 26px 42px)}
+fieldset{border:0;margin:0;padding:0}
+legend,.side label.cap{display:block;font-size:14px;color:#c6cad0;margin-bottom:8px;padding:0}
+.role{display:block;position:relative;margin-bottom:6px}
+.role input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.role span{display:block;padding:9px 12px;border-radius:6px;background:var(--asphalt-2)}
+.role:hover span{background:#3d424a}
+.role input:checked+span{background:var(--paint);color:#1d2024;font-weight:600}
+.role input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+#uid{width:100%;padding:10px 12px;border-radius:6px;border:1px solid var(--asphalt-line);background:#1a1c20;color:#fff}
+.hint{font-size:13px;color:#b9bdc4;margin:8px 0 0}
+.fresh{border:1px solid var(--asphalt-line);background:none;color:#f2f2ef;border-radius:6px;padding:10px 12px;width:100%}
+.fresh:hover{background:var(--asphalt-2)}
+.side footer{margin-top:auto;font-size:13px;color:#b9bdc4}
+
+main{height:100vh;display:flex;flex-direction:column;min-width:0}
+#thread{flex:1;overflow:auto;padding:36px 28px 20px}
+.col{max-width:760px;margin:0 auto;width:100%}
+.welcome h2{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:6vh 0 8px;text-wrap:balance}
+.welcome p{color:var(--muted);margin:0 0 24px;max-width:56ch}
+.ex{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 4px}
+.ex:last-child{border-bottom:1px solid var(--line)}
+.ex:hover{background:#fff}
+.you{margin:0 0 12px auto;width:fit-content;max-width:85%;background:var(--asphalt);color:#fff;padding:10px 15px;border-radius:12px 12px 2px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 30px}
+.state{font-size:14px;font-weight:600;color:var(--ok)}
+.reply.none .state{color:var(--warn)}
+.reply.refused .state,.reply.error .state{color:var(--stop)}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;margin:6px 0 0}
+.value{font-size:14px;color:var(--muted);margin:10px 0 0;overflow-wrap:anywhere}
+.value b{color:var(--ink);font-weight:600}
+.src{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.src ul{margin:4px 0 0;padding-left:18px;overflow-wrap:anywhere;color:var(--ink)}
+.read{margin-top:12px;border:0;background:none;padding:4px 0;font-size:14px;color:#2b5fb8;text-decoration:underline;text-underline-offset:3px}
+.wait{color:var(--muted)}
+
+.dock{padding:0 28px 18px}
+form{background:var(--card);border:1px solid #b9bab4;border-radius:12px;padding:10px;display:flex;align-items:flex-end;gap:8px}
+form:focus-within{border-color:var(--ink)}
+#q{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;padding:8px;max-height:180px}
+#mic{border:1px solid var(--line);background:none;border-radius:8px;padding:9px 13px}
+#mic:hover{background:var(--paper)}
+#ask{border:0;border-radius:8px;background:var(--paint);font-weight:600;padding:10px 20px}
+#ask:hover{background:#f2b600}
+#ask:disabled{background:#e4e4df;color:#6b7078;cursor:default}
+#status{min-height:20px;font-size:13px;color:var(--muted);margin:8px 4px 0}
+
+@media(max-width:800px){
+ html,body{height:auto}
+ body{display:block}
+ .side{height:auto;padding:18px;gap:16px}
+ .lane{margin-top:10px}
+ .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ .role{margin:0}.role span{font-size:14px;padding:9px 6px;text-align:center;height:100%}
+ .side footer{display:none}
+ main{height:auto;min-height:60vh}
+ #thread{overflow:visible;padding:22px 16px}
+ .welcome h2{font-size:25px;margin-top:8px}
+ .dock{position:sticky;bottom:0;background:var(--paper);padding:8px 16px 10px}
+}
+</style>
+</head>
+<body>
+<aside class="side">
+ <div><h1 class="brand">LaneSure <small>Evidence Desk for motor claims</small></h1><div class="lane" aria-hidden="true"></div></div>
+ <fieldset><legend>I am a</legend><div class="roles">
+  <label class="role"><input type="radio" name="role" value="customer"><span>Customer</span></label>
+  <label class="role"><input type="radio" name="role" value="claims_executive" checked><span>Claims executive</span></label>
+  <label class="role"><input type="radio" name="role" value="claims_manager"><span>Claims manager</span></label>
+ </div></fieldset>
+ <div><label class="cap" for="uid">User ID</label><input id="uid" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="uidHint"><p class="hint" id="uidHint"></p></div>
+ <button class="fresh" id="reset" type="button">New conversation</button>
+ <footer>Demo with synthetic data. There is no login, so any ID can be typed here.</footer>
+</aside>
+<main>
+ <div id="thread"><div class="col" id="log"></div></div>
+ <div class="dock"><div class="col">
+  <form id="form">
+   <textarea id="q" rows="1" maxlength="2000" aria-label="Your question" placeholder="Ask about a claim or policy"></textarea>
+   <button id="mic" type="button">Speak</button>
+   <button id="ask" type="submit">Ask</button>
+  </form>
+  <p id="status" aria-live="polite"></p>
+ </div></div>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const HINT='Amounts are estimates, subject to approval. Claims cannot be changed here.';
+const ROLES={
+ customer:{uid:'CU-10001',hint:'Your customer ID, CU-10001 to CU-12400',ok:/^CU-\d+$/,examples:['List my policies','When does my policy expire?','What is the status of my claim?','What is the reporting deadline for policy LS-PC-26-004001?','What can I give instead of a lost RC book?']},
+ claims_executive:{uid:'ST-003',hint:'Executive staff ID, ST-001 to ST-018',ok:/^ST-\d+$/,examples:['List the policies for customer CU-10001','How many claims are currently waiting for a Claims Manager?','Work out the payable amount on claim CL-26-0004802 under the policy terms.','What depreciation applies to a fibreglass spoiler?','Can a customer get cashless repair at garage G-114 today?']},
+ claims_manager:{uid:'ST-031',hint:'Manager staff ID, ST-031 to ST-035',ok:/^ST-\d+$/,examples:['Duration of LS-PC-26-004001','List the policies for customer CU-10001','Who can approve claim CL-26-0004802?','How many claims are currently waiting for a Claims Manager?','What is the towing limit in Mumbai?']}
+};
+let conv,turn=0;
+// randomUUID is missing when the page is opened over plain http from another machine
+const newId=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+const role=()=>document.querySelector('input[name=role]:checked').value;
+function make(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+function status(t){el('status').textContent=t||HINT}
+function fit(){const q=el('q');q.style.height='auto';q.style.height=q.scrollHeight+'px'}
+function fresh(){
+ conv=newId();turn++;el('ask').disabled=false;status();
+ if('speechSynthesis'in window)speechSynthesis.cancel();
+ const w=make('div','welcome');
+ w.append(make('h2','','What do you need to know?'),make('p','','Every answer lists the policy clause or record it came from. Pick a question to start, or type your own.'));
+ const list=make('div');
+ ROLES[role()].examples.forEach(t=>{const b=make('button','ex',t);b.type='button';b.onclick=()=>send(t);list.append(b)});
+ w.append(list);el('log').replaceChildren(w);
+}
+function setRole(){const r=ROLES[role()];el('uid').value=r.uid;el('uidHint').textContent=r.hint;fresh()}
+function show(box,kind,label,text){box.className='reply '+kind;box.replaceChildren(make('div','state',label),make('p','text',text))}
+async function send(text){
+ text=text.trim();if(!text||el('ask').disabled)return;
+ const uid=el('uid').value.trim().toUpperCase();el('uid').value=uid;
+ if(!ROLES[role()].ok.test(uid)){status('Check the user ID. Expected: '+ROLES[role()].hint+'.');el('uid').focus();return}
+ const mine=++turn,log=el('log');
+ log.querySelector('.welcome')?.remove();
+ const you=make('div','you',text),box=make('div','reply');box.append(make('div','wait','Checking the evidence…'));
+ log.append(you,box);el('q').value='';fit();el('ask').disabled=true;status();you.scrollIntoView({block:'start'});
+ try{
+  const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,user:{id:uid,role:role()},conversation_id:conv})});
+  if(!r.ok)throw Error(r.status);
+  const a=await r.json();if(mine!==turn)return;
+  const none=a.value==='not_found';
+  show(box,a.refused?'refused':none?'none':'',a.refused?'Declined':none?'No supported answer':'Answer',a.answer);
+  if(a.value!=null&&!none){const v=make('p','value','Value: ');v.append(make('b','',String(a.value)));box.append(v)}
+  if(a.sources?.length){const s=make('div','src','Sources'),u=make('ul');a.sources.forEach(x=>u.append(make('li','',x)));s.append(u);box.append(s)}
+  if('speechSynthesis'in window){const b=make('button','read','Read aloud');b.type='button';b.onclick=()=>{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(a.answer))};box.append(b)}
+ }catch(e){if(mine===turn){show(box,'error','Not answered','The server could not be reached or returned an error. Check that the app is running, then ask again.');el('q').value=text;fit()}}
+ finally{if(mine===turn){el('ask').disabled=false;box.scrollIntoView({block:'nearest'})}}
+}
+document.querySelectorAll('input[name=role]').forEach(r=>r.onchange=setRole);
+el('uid').onchange=()=>{el('uid').value=el('uid').value.trim().toUpperCase();fresh()};
+el('reset').onclick=()=>{el('q').value='';fit();fresh();el('q').focus()};
+el('form').onsubmit=e=>{e.preventDefault();send(el('q').value)};
+el('q').oninput=fit;
+el('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(el('q').value)}};
+el('mic').onclick=()=>{
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){status('This browser does not support voice input.');return}
+ const r=new R();r.lang='en-IN';
+ r.onresult=e=>{el('q').value=e.results[0][0].transcript;fit();el('q').focus();status('Check the text, then press Ask.')};
+ r.onerror=e=>status('Microphone unavailable: '+e.error);
+ r.start();status('Listening…');
+};
+setRole();
+</script>
+</body>
+</html>
