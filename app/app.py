@@ -5,6 +5,7 @@ import os,re,datetime as dt, threading, time,json,urllib.request
 from pathlib import Path
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from domain import *
 from retrieval import Index,media_text,clean
@@ -18,6 +19,7 @@ store=Store(os.environ.get('DATA_DIR',str(BASE.parent/'data')))
 CACHE=BASE/'cache'; idx=Index(store.docs,CACHE)
 records=Records(store)
 app=FastAPI(title='LaneSure Evidence Desk',version='1.0')
+app.mount('/static',StaticFiles(directory=BASE/'static'),name='static')
 class User(BaseModel):
     id:str=Field(max_length=80)
     role:str=Field(max_length=40)
