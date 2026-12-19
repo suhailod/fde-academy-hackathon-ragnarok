@@ -3,105 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>LaneSure Evidence Desk</title>
+<!-- Fonts load without blocking; offline the page falls back to system fonts. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--asphalt:#24272c;--asphalt-2:#33373e;--asphalt-line:#4a4f58;--paint:#ffc72e;--paper:#f5f5f2;--card:#fff;--ink:#1d2024;--muted:#5d636c;--line:#dcdcd6;--ok:#1b6b45;--warn:#8a5a00;--stop:#a82a22}
+:root{color-scheme:dark;--bg:#000;--card:#0a0a0a;--side:#050505;--text:#fff;--soft:#e7e7e7;--muted:#999;--blue:#52a8ff;--green:#62c073;--ring:rgba(255,255,255,.145);--line:rgba(255,255,255,.1);--chip:#1f1f1f;--gut:56px;
+ --sans:"Inter","Segoe UI",system-ui,sans-serif;--mono:"Geist Mono",Consolas,ui-monospace,monospace}
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:300px minmax(0,1fr)}
-button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;height:100vh;height:100dvh;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);position:relative;isolation:isolate;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit;border-radius:0}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--paint);outline-offset:2px}
-main :focus-visible{outline-color:#2b5fb8}
+svg{flex:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+*{scrollbar-width:thin;scrollbar-color:#333 transparent}
 
-.side{background:var(--asphalt);color:#f2f2ef;padding:26px 22px;display:flex;flex-direction:column;gap:24px;height:100vh;overflow:auto}
-.brand{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0}
-.brand small{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:#b9bdc4}
-.lane{height:4px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--paint) 0 26px,transparent 26px 42px)}
-fieldset{border:0;margin:0;padding:0}
-legend,.side label.cap{display:block;font-size:14px;color:#c6cad0;margin-bottom:8px;padding:0}
-.role{display:block;position:relative;margin-bottom:6px}
+/* Full-bleed hero photo, shown only before the first question */
+.photo{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:linear-gradient(to top,#000 0%,rgba(0,0,0,.76) 30%,rgba(0,0,0,.3) 100%),url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2070") center/cover}
+.home .photo{opacity:.75}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px var(--gut)}
+.brand{display:flex;align-items:center;gap:12px;margin:0;font-size:20px;font-weight:500;letter-spacing:-.025em}
+.brand small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--soft);padding-left:12px;border-left:1px solid var(--ring)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:#fff;color:#121212;font-size:14px;font-weight:500;padding:8px 12px;min-height:38px;transition:background-color .2s,transform .1s}
+.btn:hover{background:#e4e4e4}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:var(--chip);color:var(--muted);cursor:default;transform:none}
+
+.console{margin:0 var(--gut);background:var(--card);border:1px solid var(--ring);display:grid;grid-template:60px minmax(0,1fr)/260px minmax(0,1fr);min-height:0}
+.home .console{background:rgba(0,0,0,.35)}
+.bar{grid-column:1/-1;border-bottom:1px solid var(--line);padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:14px/1 var(--mono);color:var(--muted)}
+.bar b{font-weight:400;color:var(--text)}
+.bar>div{display:flex;align-items:center;gap:16px;min-width:0}
+.bar>#took{gap:8px}
+.home .bar,.home .side{background:rgba(5,5,5,.82)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:100px;padding:5px 10px;font:12px/1 var(--mono);text-transform:uppercase;color:#b3b3b3;white-space:nowrap}
+.chip::before,.role span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted);flex:none}
+.chip.pass::before{background:var(--green)}
+.chip.fail::before{background:#ededed}
+.chip.busy::before{background:var(--blue);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.25}}
+
+.side{background:var(--side);border-right:1px solid var(--line);overflow:auto;display:flex;flex-direction:column}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.cap{display:block;font:12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:20px 16px 12px}
+.roles{border-top:1px solid rgba(255,255,255,.05)}
+.role{display:block;position:relative}
 .role input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.role span{display:block;padding:9px 12px;border-radius:6px;background:var(--asphalt-2)}
-.role:hover span{background:#3d424a}
-.role input:checked+span{background:var(--paint);color:#1d2024;font-weight:600}
-.role input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
-#uid{width:100%;padding:10px 12px;border-radius:6px;border:1px solid var(--asphalt-line);background:#1a1c20;color:#fff}
-.hint{font-size:13px;color:#b9bdc4;margin:8px 0 0}
-.fresh{border:1px solid var(--asphalt-line);background:none;color:#f2f2ef;border-radius:6px;padding:10px 12px;width:100%}
-.fresh:hover{background:var(--asphalt-2)}
-.side footer{margin-top:auto;font-size:13px;color:#b9bdc4}
+.role span{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.05);font:13px/1.3 var(--mono);color:var(--muted)}
+.role:hover span{background:rgba(255,255,255,.05)}
+.role input:checked+span{background:rgba(82,168,255,.12);color:var(--text)}
+.role input:checked+span::before{background:var(--blue)}
+.role input:focus-visible+span{outline:2px solid var(--blue);outline-offset:-2px}
+.id{padding:0 16px 20px}
+.id .cap{padding:24px 0 12px}
+#uid{width:100%;padding:10px 12px;border:1px solid var(--ring);background:#000;font:14px/1.4 var(--mono)}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
 
-main{height:100vh;display:flex;flex-direction:column;min-width:0}
-#thread{flex:1;overflow:auto;padding:36px 28px 20px}
-.col{max-width:760px;margin:0 auto;width:100%}
-.welcome h2{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:6vh 0 8px;text-wrap:balance}
-.welcome p{color:var(--muted);margin:0 0 24px;max-width:56ch}
-.ex{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 4px}
-.ex:last-child{border-bottom:1px solid var(--line)}
-.ex:hover{background:#fff}
-.you{margin:0 0 12px auto;width:fit-content;max-width:85%;background:var(--asphalt);color:#fff;padding:10px 15px;border-radius:12px 12px 2px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.reply{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 30px}
-.state{font-size:14px;font-weight:600;color:var(--ok)}
-.reply.none .state{color:var(--warn)}
-.reply.refused .state,.reply.error .state{color:var(--stop)}
-.text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;margin:6px 0 0}
-.value{font-size:14px;color:var(--muted);margin:10px 0 0;overflow-wrap:anywhere}
-.value b{color:var(--ink);font-weight:600}
-.src{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.src ul{margin:4px 0 0;padding-left:18px;overflow-wrap:anywhere;color:var(--ink)}
-.read{margin-top:12px;border:0;background:none;padding:4px 0;font-size:14px;color:#2b5fb8;text-decoration:underline;text-underline-offset:3px}
-.wait{color:var(--muted)}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+#thread{flex:1;min-height:0;overflow:auto;padding:24px;display:flex;flex-direction:column}
+#log{width:100%}
+.home #log{margin-top:auto}
+.welcome h2{font-size:clamp(32px,4.2vw,60px);font-weight:500;line-height:1.1;letter-spacing:-.04em;margin:0 0 16px;max-width:752px;text-wrap:balance}
+.welcome p{color:var(--soft);margin:0 0 24px;max-width:500px;line-height:1.625}
+.exs{display:grid;gap:8px}
+.ex{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;background:rgba(28,28,28,.82);border:0;padding:11px 12px;font:13px/1.5 var(--mono)}
+.ex svg{color:var(--muted)}
+.ex:hover{background:#2b2b2b}
+.ex:hover svg{color:#fff}
 
-.dock{padding:0 28px 18px}
-form{background:var(--card);border:1px solid #b9bab4;border-radius:12px;padding:10px;display:flex;align-items:flex-end;gap:8px}
-form:focus-within{border-color:var(--ink)}
+.you{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:baseline;background:rgba(82,168,255,.1);padding:14px 20px;white-space:pre-wrap;overflow-wrap:anywhere;scroll-margin-top:0}
+.you::before,.lab{font:12px/1.5 var(--mono);text-transform:uppercase;color:var(--muted)}
+.you::before{content:"You"}
+.reply{border:1px solid var(--line);border-top:0;background:var(--card);padding:18px 20px;margin:0 0 24px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.6;margin:14px 0 0;max-width:75ch}
+.value{margin:20px 0 0;overflow-wrap:anywhere}
+.value .lab{display:block}
+.value b{font:400 16px/1.5 var(--mono)}
+.value.big b{font-size:44px;line-height:1.2;letter-spacing:-.06em}
+.src{margin:20px -20px 0;border-top:1px solid var(--line)}
+.src .lab{padding:10px 20px;background:#080808;border-bottom:1px solid var(--line)}
+.src ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.src li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);padding:10px 20px;border-bottom:1px solid rgba(255,255,255,.05);font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+.src li::before{content:counter(s);color:var(--muted)}
+.read{display:inline-flex;align-items:center;gap:8px;margin-top:16px;border:1px solid var(--ring);background:none;padding:7px 12px;font-size:14px}
+.read:hover,#mic:hover{background:rgba(255,255,255,.08)}
+
+.dock{padding:12px 24px}
+form{background:#000;border:1px solid var(--ring);padding:8px;display:flex;align-items:flex-end;gap:8px}
+form:focus-within{border-color:var(--blue)}
 #q{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;padding:8px;max-height:180px}
-#mic{border:1px solid var(--line);background:none;border-radius:8px;padding:9px 13px}
-#mic:hover{background:var(--paper)}
-#ask{border:0;border-radius:8px;background:var(--paint);font-weight:600;padding:10px 20px}
-#ask:hover{background:#f2b600}
-#ask:disabled{background:#e4e4df;color:#6b7078;cursor:default}
-#status{min-height:20px;font-size:13px;color:var(--muted);margin:8px 4px 0}
+#q::placeholder{color:var(--muted);opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mic{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ring);background:none;font-size:14px;padding:8px 12px;min-height:40px}
+#ask{font-size:16px;padding:8px 18px;min-height:40px}
+#status{min-height:20px;font-size:13px;color:var(--muted);margin:8px 0 0}
 
+.foot{display:flex;justify-content:space-between;gap:24px;padding:14px var(--gut) 16px;font-size:13px;color:var(--muted)}
+.foot p{margin:0}
+.sys{font:12px/1.6 var(--mono);text-transform:uppercase;white-space:nowrap}
+.sys b{font-weight:400;color:var(--text)}
+.sys b.ok{color:var(--green)}
+
+@media(max-width:1100px){:root{--gut:24px}}
 @media(max-width:800px){
- html,body{height:auto}
- body{display:block}
- .side{height:auto;padding:18px;gap:16px}
- .lane{margin-top:10px}
- .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
- .role{margin:0}.role span{font-size:14px;padding:9px 6px;text-align:center;height:100%}
- .side footer{display:none}
- main{height:auto;min-height:60vh}
- #thread{overflow:visible;padding:22px 16px}
- .welcome h2{font-size:25px;margin-top:8px}
- .dock{position:sticky;bottom:0;background:var(--paper);padding:8px 16px 10px}
+ :root{--gut:16px}
+ body{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
+ .photo{bottom:auto;height:100vh}
+ .top{padding-block:16px}
+ .brand small{display:none}
+ .console{display:block}
+ .bar{height:52px;padding:0 16px}
+ .bar .conv{display:none}
+ .side{border-right:0;border-bottom:1px solid var(--line)}
+ .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .role span{height:100%;padding:12px 8px;gap:8px;font-size:12px}
+ .id{padding-bottom:16px}.id .cap{padding-top:16px}
+ #uid{font-size:16px}
+ #thread{overflow:visible;padding:24px 16px;min-height:40vh}
+ .you{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}
+ .dock{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px 8px}
+ .foot{flex-direction:column;gap:8px}
 }
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<aside class="side">
- <div><h1 class="brand">LaneSure <small>Evidence Desk for motor claims</small></h1><div class="lane" aria-hidden="true"></div></div>
- <fieldset><legend>I am a</legend><div class="roles">
-  <label class="role"><input type="radio" name="role" value="customer"><span>Customer</span></label>
-  <label class="role"><input type="radio" name="role" value="claims_executive" checked><span>Claims executive</span></label>
-  <label class="role"><input type="radio" name="role" value="claims_manager"><span>Claims manager</span></label>
- </div></fieldset>
- <div><label class="cap" for="uid">User ID</label><input id="uid" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="uidHint"><p class="hint" id="uidHint"></p></div>
- <button class="fresh" id="reset" type="button">New conversation</button>
- <footer>Demo with synthetic data. There is no login, so any ID can be typed here.</footer>
-</aside>
-<main>
- <div id="thread"><div class="col" id="log"></div></div>
- <div class="dock"><div class="col">
-  <form id="form">
-   <textarea id="q" rows="1" maxlength="2000" aria-label="Your question" placeholder="Ask about a claim or policy"></textarea>
-   <button id="mic" type="button">Speak</button>
-   <button id="ask" type="submit">Ask</button>
-  </form>
-  <p id="status" aria-live="polite"></p>
- </div></div>
-</main>
+<body class="home">
+<div class="photo" aria-hidden="true"></div>
+<header class="top">
+ <h1 class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l6 18H3z"/><path d="M12 7v2.5M12 12v2M12 17v2"/></svg>LaneSure <small>Evidence Desk for motor claims</small></h1>
+ <button class="btn" id="reset" type="button">New conversation</button>
+</header>
+<div class="console">
+ <div class="bar">
+  <div><span class="conv">Conversation: <b id="cid"></b></span><span class="chip" id="chip">Ready</span></div>
+  <div id="took" hidden>Response time: <b id="ms"></b></div>
+ </div>
+ <aside class="side" aria-label="Who is asking">
+  <fieldset><legend class="cap">I am a</legend><div class="roles">
+   <label class="role"><input type="radio" name="role" value="customer"><span>Customer</span></label>
+   <label class="role"><input type="radio" name="role" value="claims_executive" checked><span>Claims executive</span></label>
+   <label class="role"><input type="radio" name="role" value="claims_manager"><span>Claims manager</span></label>
+  </div></fieldset>
+  <div class="id"><label class="cap" for="uid">User ID</label><input id="uid" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="uidHint"><p class="hint" id="uidHint"></p></div>
+ </aside>
+ <main>
+  <div id="thread"><div id="log"></div></div>
+  <div class="dock">
+   <form id="form">
+    <textarea id="q" rows="1" maxlength="2000" aria-label="Your question" placeholder="Ask about a claim or policy"></textarea>
+    <button id="mic" type="button">Speak</button>
+    <button class="btn" id="ask" type="submit">Ask</button>
+   </form>
+   <p id="status" aria-live="polite"></p>
+  </div>
+ </main>
+</div>
+<footer class="foot">
+ <p>Demo with synthetic data. There is no login, so any ID can be typed here.</p>
+ <div class="sys">System status: <b id="sys">Checking</b></div>
+</footer>
 <script>
 const el=id=>document.getElementById(id);
 const HINT='Amounts are estimates, subject to approval. Claims cannot be changed here.';
@@ -116,36 +178,41 @@ const newId=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random
 const role=()=>document.querySelector('input[name=role]:checked').value;
 function make(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
 function status(t){el('status').textContent=t||HINT}
+// Chip and timing in the console bar always describe the latest question
+function state(label,kind,ms){const c=el('chip');c.className='chip '+(kind||'');c.textContent=label;el('took').hidden=ms==null;if(ms!=null)el('ms').textContent=ms+'ms'}
+const ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>';
 function fit(){const q=el('q');q.style.height='auto';q.style.height=q.scrollHeight+'px'}
 function fresh(){
- conv=newId();turn++;el('ask').disabled=false;status();
+ conv=newId();turn++;el('ask').disabled=false;status();state('Ready');
+ document.body.classList.add('home');el('cid').textContent=conv.slice(0,8);
  if('speechSynthesis'in window)speechSynthesis.cancel();
  const w=make('div','welcome');
  w.append(make('h2','','What do you need to know?'),make('p','','Every answer lists the policy clause or record it came from. Pick a question to start, or type your own.'));
- const list=make('div');
- ROLES[role()].examples.forEach(t=>{const b=make('button','ex',t);b.type='button';b.onclick=()=>send(t);list.append(b)});
+ const list=make('div','exs');
+ ROLES[role()].examples.forEach(t=>{const b=make('button','ex',t);b.type='button';b.insertAdjacentHTML('beforeend',ARROW);b.onclick=()=>send(t);list.append(b)});
  w.append(list);el('log').replaceChildren(w);
 }
 function setRole(){const r=ROLES[role()];el('uid').value=r.uid;el('uidHint').textContent=r.hint;fresh()}
-function show(box,kind,label,text){box.className='reply '+kind;box.replaceChildren(make('div','state',label),make('p','text',text))}
+function show(box,kind,label,text,ms){box.replaceChildren(make('div','chip '+kind,label),make('p','text',text));state(label,kind,ms)}
 async function send(text){
  text=text.trim();if(!text||el('ask').disabled)return;
  const uid=el('uid').value.trim().toUpperCase();el('uid').value=uid;
  if(!ROLES[role()].ok.test(uid)){status('Check the user ID. Expected: '+ROLES[role()].hint+'.');el('uid').focus();return}
  const mine=++turn,log=el('log');
- log.querySelector('.welcome')?.remove();
- const you=make('div','you',text),box=make('div','reply');box.append(make('div','wait','Checking the evidence…'));
+ log.querySelector('.welcome')?.remove();document.body.classList.remove('home');
+ const you=make('div','you',text),box=make('div','reply');box.append(make('div','chip busy','Checking the evidence…'));state('Checking','busy');
  log.append(you,box);el('q').value='';fit();el('ask').disabled=true;status();you.scrollIntoView({block:'start'});
+ const t0=performance.now();
  try{
   const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,user:{id:uid,role:role()},conversation_id:conv})});
   if(!r.ok)throw Error(r.status);
   const a=await r.json();if(mine!==turn)return;
   const none=a.value==='not_found';
-  show(box,a.refused?'refused':none?'none':'',a.refused?'Declined':none?'No supported answer':'Answer',a.answer);
-  if(a.value!=null&&!none){const v=make('p','value','Value: ');v.append(make('b','',String(a.value)));box.append(v)}
-  if(a.sources?.length){const s=make('div','src','Sources'),u=make('ul');a.sources.forEach(x=>u.append(make('li','',x)));s.append(u);box.append(s)}
+  show(box,a.refused?'fail':none?'':'pass',a.refused?'Declined':none?'No supported answer':'Answer',a.answer,Math.round(performance.now()-t0));
+  if(a.value!=null&&!none){const t=String(a.value),v=make('p','value'+(t.length<=12?' big':''));v.append(make('span','lab','Value'),make('b','',t));box.append(v)}
+  if(a.sources?.length){const s=make('div','src'),u=make('ol');s.append(make('div','lab','Sources'));a.sources.forEach(x=>u.append(make('li','',x)));s.append(u);box.append(s)}
   if('speechSynthesis'in window){const b=make('button','read','Read aloud');b.type='button';b.onclick=()=>{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(a.answer))};box.append(b)}
- }catch(e){if(mine===turn){show(box,'error','Not answered','The server could not be reached or returned an error. Check that the app is running, then ask again.');el('q').value=text;fit()}}
+ }catch(e){if(mine===turn){show(box,'fail','Not answered','The server could not be reached or returned an error. Check that the app is running, then ask again.');el('q').value=text;fit()}}
  finally{if(mine===turn){el('ask').disabled=false;box.scrollIntoView({block:'nearest'})}}
 }
 document.querySelectorAll('input[name=role]').forEach(r=>r.onchange=setRole);
@@ -162,6 +229,7 @@ el('mic').onclick=()=>{
  r.onerror=e=>status('Microphone unavailable: '+e.error);
  r.start();status('Listening…');
 };
+fetch('/health').then(r=>r.ok?r.json():Promise.reject()).then(h=>{if(h.status!=='ok')throw 0;el('sys').textContent='Operational';el('sys').className='ok'}).catch(()=>el('sys').textContent='Unavailable');
 setRole();
 </script>
 </body>
