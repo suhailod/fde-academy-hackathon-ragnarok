@@ -3,167 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
 <title>LaneSure Evidence Desk</title>
-<!-- Fonts load without blocking; offline the page falls back to system fonts. -->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" href="/static/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:dark;--bg:#000;--card:#0a0a0a;--side:#050505;--text:#fff;--soft:#e7e7e7;--muted:#999;--blue:#52a8ff;--green:#62c073;--ring:rgba(255,255,255,.145);--line:rgba(255,255,255,.1);--chip:#1f1f1f;--gut:56px;
- --sans:"Inter","Segoe UI",system-ui,sans-serif;--mono:"Geist Mono",Consolas,ui-monospace,monospace}
-*{box-sizing:border-box}
+/* Fonts are served by the app, so the page looks the same offline (SIL Open Font License) */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(/static/fonts/newsreader-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(/static/fonts/newsreader-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(/static/fonts/newsreader-latin-ext-opsz-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(/static/fonts/newsreader-latin-opsz-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;font-display:swap;src:url(/static/fonts/courier-prime-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;font-display:swap;src:url(/static/fonts/courier-prime-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:700;font-display:swap;src:url(/static/fonts/courier-prime-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:700;font-display:swap;src:url(/static/fonts/courier-prime-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ground:#efe9dd;--ground-2:#e5ded0;--ink:#141c2b;--ink-2:#4a5364;--muted:#767e8c;--blue:#2c4a8f;--line:rgba(20,28,43,.16);--nav:58px;--gut:56px;
+ --serif:"Newsreader",Georgia,"Times New Roman",serif;--mono:"Courier Prime","Courier New",monospace}
+/* Blue is for type, rules and drawn lines only, never a filled area. */
+*{box-sizing:border-box;border-radius:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;height:100vh;height:100dvh;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);position:relative;isolation:isolate;overflow:hidden}
-button,input,textarea{font:inherit;color:inherit;border-radius:0}
+html{scroll-padding-top:var(--nav)}
+html.motion{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:12px/1.9 var(--mono);letter-spacing:.02em}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0;padding:0}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(30px,3.7vw,54px)}
+em{font-style:italic;color:var(--blue)}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer}
-svg{flex:none}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-*{scrollbar-width:thin;scrollbar-color:#333 transparent}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.lab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.lede{color:var(--ink-2);max-width:52ch;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 18px 7px;border:1px solid var(--ink);background:none;font-size:12px;line-height:1.3;letter-spacing:.07em;text-transform:uppercase;text-decoration:none}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.main{background:var(--ink);color:var(--ground)}
+.btn.main:hover{background:var(--ground);color:var(--blue)}
+.btn:disabled,.btn.main:disabled{background:none;color:var(--ink-2);border-color:var(--line);cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
 
-/* Full-bleed hero photo, shown only before the first question */
-.photo{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:linear-gradient(to top,#000 0%,rgba(0,0,0,.76) 30%,rgba(0,0,0,.3) 100%),url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2070") center/cover}
-.home .photo{opacity:.75}
+.nav{position:fixed;inset:0 0 auto;height:var(--nav);z-index:10;display:flex;align-items:center;gap:30px;padding:0 var(--gut);background:rgba(239,233,221,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font:500 19px/1 var(--serif);letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo span{color:var(--blue)}
+.nav a:not(.logo,.btn){font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.nav a:not(.logo,.btn):hover{color:var(--blue)}
+.nav .btn{min-height:36px;padding:8px 14px 5px;font-size:11px}
 
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px var(--gut)}
-.brand{display:flex;align-items:center;gap:12px;margin:0;font-size:20px;font-weight:500;letter-spacing:-.025em}
-.brand small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--soft);padding-left:12px;border-left:1px solid var(--ring)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:#fff;color:#121212;font-size:14px;font-weight:500;padding:8px 12px;min-height:38px;transition:background-color .2s,transform .1s}
-.btn:hover{background:#e4e4e4}
-.btn:active{transform:scale(.98)}
-.btn:disabled{background:var(--chip);color:var(--muted);cursor:default;transform:none}
+/* The traveller sits above section grounds and below all content */
+#tag{position:fixed;left:0;top:0;z-index:1;height:60vh;width:auto;pointer-events:none;visibility:hidden;will-change:transform;filter:drop-shadow(0 18px 22px rgba(20,28,43,.22))}
+.up{position:relative;z-index:2}
 
-.console{margin:0 var(--gut);background:var(--card);border:1px solid var(--ring);display:grid;grid-template:60px minmax(0,1fr)/260px minmax(0,1fr);min-height:0}
-.home .console{background:rgba(0,0,0,.35)}
-.bar{grid-column:1/-1;border-bottom:1px solid var(--line);padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:14px/1 var(--mono);color:var(--muted)}
-.bar b{font-weight:400;color:var(--text)}
-.bar>div{display:flex;align-items:center;gap:16px;min-width:0}
-.bar>#took{gap:8px}
-.home .bar,.home .side{background:rgba(5,5,5,.82)}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:100px;padding:5px 10px;font:12px/1 var(--mono);text-transform:uppercase;color:#b3b3b3;white-space:nowrap}
-.chip::before,.role span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted);flex:none}
-.chip.pass::before{background:var(--green)}
-.chip.fail::before{background:#ededed}
-.chip.busy::before{background:var(--blue);animation:pulse 1s infinite alternate}
-@keyframes pulse{to{opacity:.25}}
+section{padding:120px var(--gut)}
+.alt{background:var(--ground-2)}
+.hero{margin-top:var(--nav);min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav));background:var(--ground-2);overflow:hidden;display:flex;flex-direction:column;padding:0}
+.copy{max-width:46vw;padding:clamp(28px,7vh,76px) 0 36px;margin-left:var(--gut)}
+h1{font-size:clamp(32px,4.6vw,68px);margin-top:18px}
+.hero .btns{margin-top:30px}
+.specs{margin:auto var(--gut) 0;border-top:1px solid var(--line);padding:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px}
+.word{display:flex;justify-content:space-between;width:102%;margin-left:-1%;font:500 min(21vw,32vh)/.86 var(--serif);letter-spacing:-.06em;transform:translateY(.24em);user-select:none;white-space:nowrap}
+.word span{display:block;will-change:transform}
 
-.side{background:var(--side);border-right:1px solid var(--line);overflow:auto;display:flex;flex-direction:column}
-fieldset{border:0;margin:0;padding:0;min-width:0}
-.cap{display:block;font:12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:20px 16px 12px}
-.roles{border-top:1px solid rgba(255,255,255,.05)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px}
+.argue{min-height:100vh}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.row .lab{color:var(--blue)}
+.row b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gap{margin-top:48px}
+
+.demo h2{max-width:60%}
+.demo .lede{max-width:56ch}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 18px}
+.picks .btn[aria-pressed=true]{border-color:var(--blue);color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+.panel{border:1px solid var(--line);background:var(--ground)}
+.plot{overflow-x:auto;padding:20px 24px 8px}
+.plot svg{display:block;width:100%;min-width:760px;height:auto}
+.plot text{font:12px var(--mono);letter-spacing:.04em;fill:var(--ink-2);text-anchor:middle}
+.plot text.n{fill:var(--ink);font-size:14px}
+.plot text.total{font:italic 500 30px var(--serif);fill:var(--blue);letter-spacing:-.02em}
+#line{fill:none;stroke:var(--blue);stroke-width:2.5}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.facts div{padding:16px 24px}
+.facts div+div{border-left:1px solid var(--line)}
+.facts dd{font-size:16px;line-height:1.5}
+.demo .btns{margin-top:18px}
+
+/* The working desk: fills the screen under the nav */
+.desk{padding:24px var(--gut)}
+.console{background:var(--ground);border:1px solid var(--line);height:calc(100vh - var(--nav) - 48px);height:calc(100dvh - var(--nav) - 48px);min-height:480px;display:grid;grid-template:56px minmax(0,1fr)/250px minmax(0,1fr);font-size:14px;line-height:1.7;letter-spacing:0}
+.bar{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:0 24px;border-bottom:1px solid var(--line)}
+.bar h2{font-size:22px;margin-right:auto}
+.bar .btn{min-height:34px;padding:7px 12px 4px;font-size:11px}
+.side{border-right:1px solid var(--line);overflow:auto;padding:20px}
+fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}
+legend,.side label.lab{display:block;padding:0;margin-bottom:10px}
+.roles{border-top:1px solid var(--line)}
 .role{display:block;position:relative}
 .role input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.role span{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.05);font:13px/1.3 var(--mono);color:var(--muted)}
-.role:hover span{background:rgba(255,255,255,.05)}
-.role input:checked+span{background:rgba(82,168,255,.12);color:var(--text)}
-.role input:checked+span::before{background:var(--blue)}
+.role span{display:block;padding:10px 0 10px 12px;border-bottom:1px solid var(--line);border-left:2px solid transparent;color:var(--ink-2)}
+.role:hover span{color:var(--blue)}
+.role input:checked+span{border-left-color:var(--blue);color:var(--ink);font-weight:700}
 .role input:focus-visible+span{outline:2px solid var(--blue);outline-offset:-2px}
-.id{padding:0 16px 20px}
-.id .cap{padding:24px 0 12px}
-#uid{width:100%;padding:10px 12px;border:1px solid var(--ring);background:#000;font:14px/1.4 var(--mono)}
-.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+#uid{width:100%;padding:9px 10px;border:1px solid var(--ink-2);background:none;font-size:16px;line-height:1.4}
+.hint{font-size:12px;line-height:1.6;color:var(--ink-2);margin-top:8px}
+.work{display:flex;flex-direction:column;min-width:0;min-height:0}
+#thread{flex:1;min-height:0;overflow:auto;position:relative;padding:28px 32px 12px;scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+.welcome h3{font:500 clamp(28px,3vw,42px)/1.1 var(--serif);letter-spacing:-.02em}
+.welcome p{color:var(--ink-2);margin:10px 0 22px;max-width:62ch}
+.exs{border-top:1px solid var(--line)}
+.ex{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px}
+.ex:hover{color:var(--blue)}
+.you{font:500 23px/1.3 var(--serif);letter-spacing:-.01em;white-space:pre-wrap;overflow-wrap:anywhere;scroll-margin-top:12px}
+.reply{border-top:1px solid var(--ink);margin:12px 0 44px;padding-top:12px}
+.state{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.state.none,.state.wait{color:var(--ink-2)}
+.state.stop{display:inline-block;color:var(--ink);border:1px solid var(--ink);padding:1px 8px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;margin-top:8px;max-width:76ch}
+.value{margin-top:16px;overflow-wrap:anywhere}
+.value b{display:block;font-weight:400}
+.value.big b{font:500 46px/1.1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.src{margin-top:20px}
+.src ol{list-style:none;border-top:1px solid var(--line);margin-top:6px;counter-reset:s}
+.src li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+.src li::before{content:counter(s);color:var(--blue)}
+.read{margin-top:14px;border:0;background:none;padding:4px 0;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.read:hover{color:var(--blue)}
+.dock{padding:10px 32px 12px}
+form{border:1px solid var(--ink);padding:7px;display:flex;align-items:flex-end;gap:8px}
+form:focus-within{border-color:var(--blue);outline:1px solid var(--blue)}
+#q{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;padding:7px 8px;max-height:180px;font-size:16px;line-height:1.6}
+#q::placeholder{color:var(--ink-2);opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status{min-height:20px;font-size:12px;line-height:1.6;color:var(--ink-2);margin-top:7px}
 
-main{display:flex;flex-direction:column;min-width:0;min-height:0}
-#thread{flex:1;min-height:0;overflow:auto;padding:24px;display:flex;flex-direction:column}
-#log{width:100%}
-.home #log{margin-top:auto}
-.welcome h2{font-size:clamp(32px,4.2vw,60px);font-weight:500;line-height:1.1;letter-spacing:-.04em;margin:0 0 16px;max-width:752px;text-wrap:balance}
-.welcome p{color:var(--soft);margin:0 0 24px;max-width:500px;line-height:1.625}
-.exs{display:grid;gap:8px}
-.ex{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;background:rgba(28,28,28,.82);border:0;padding:11px 12px;font:13px/1.5 var(--mono)}
-.ex svg{color:var(--muted)}
-.ex:hover{background:#2b2b2b}
-.ex:hover svg{color:#fff}
+.close{background:var(--ground-2);padding:120px 0 0;overflow:hidden}
+.end{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:0 var(--gut) 72px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--line);margin:0 var(--gut);padding:14px 0 10px}
 
-.you{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:baseline;background:rgba(82,168,255,.1);padding:14px 20px;white-space:pre-wrap;overflow-wrap:anywhere;scroll-margin-top:0}
-.you::before,.lab{font:12px/1.5 var(--mono);text-transform:uppercase;color:var(--muted)}
-.you::before{content:"You"}
-.reply{border:1px solid var(--line);border-top:0;background:var(--card);padding:18px 20px;margin:0 0 24px}
-.text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.6;margin:14px 0 0;max-width:75ch}
-.value{margin:20px 0 0;overflow-wrap:anywhere}
-.value .lab{display:block}
-.value b{font:400 16px/1.5 var(--mono)}
-.value.big b{font-size:44px;line-height:1.2;letter-spacing:-.06em}
-.src{margin:20px -20px 0;border-top:1px solid var(--line)}
-.src .lab{padding:10px 20px;background:#080808;border-bottom:1px solid var(--line)}
-.src ol{list-style:none;margin:0;padding:0;counter-reset:s}
-.src li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);padding:10px 20px;border-bottom:1px solid rgba(255,255,255,.05);font:13px/1.5 var(--mono);overflow-wrap:anywhere}
-.src li::before{content:counter(s);color:var(--muted)}
-.read{display:inline-flex;align-items:center;gap:8px;margin-top:16px;border:1px solid var(--ring);background:none;padding:7px 12px;font-size:14px}
-.read:hover,#mic:hover{background:rgba(255,255,255,.08)}
+.motion .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.motion .rv.in{opacity:1;transform:none}
+.motion .hero .word{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(.5em)}}
 
-.dock{padding:12px 24px}
-form{background:#000;border:1px solid var(--ring);padding:8px;display:flex;align-items:flex-end;gap:8px}
-form:focus-within{border-color:var(--blue)}
-#q{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;padding:8px;max-height:180px}
-#q::placeholder{color:var(--muted);opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mic{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ring);background:none;font-size:14px;padding:8px 12px;min-height:40px}
-#ask{font-size:16px;padding:8px 18px;min-height:40px}
-#status{min-height:20px;font-size:13px;color:var(--muted);margin:8px 0 0}
-
-.foot{display:flex;justify-content:space-between;gap:24px;padding:14px var(--gut) 16px;font-size:13px;color:var(--muted)}
-.foot p{margin:0}
-.sys{font:12px/1.6 var(--mono);text-transform:uppercase;white-space:nowrap}
-.sys b{font-weight:400;color:var(--text)}
-.sys b.ok{color:var(--green)}
-
-@media(max-width:1100px){:root{--gut:24px}}
+@media(max-width:1100px){:root{--gut:28px}.two{gap:40px}.row{grid-template-columns:104px minmax(0,1fr) auto;gap:16px}.nav{gap:20px}}
 @media(max-width:800px){
- :root{--gut:16px}
- body{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
- .photo{bottom:auto;height:100vh}
- .top{padding-block:16px}
- .brand small{display:none}
- .console{display:block}
- .bar{height:52px;padding:0 16px}
- .bar .conv{display:none}
- .side{border-right:0;border-bottom:1px solid var(--line)}
+ :root{--gut:18px}
+ .nav a:not(.logo,.btn){display:none}
+ section{padding-block:76px}
+ .copy{max-width:none;margin-right:var(--gut);padding-bottom:min(26vh,210px)}
+ .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .argue{min-height:0}
+ .row{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+ .row .lab{grid-column:1/-1}
+ .demo h2{max-width:none}
+ .plot{padding-inline:12px}
+ .facts div{padding:12px}
+ .facts dd{font-size:14px}
+ .desk{padding:18px 10px}
+ .console{display:block;height:auto;min-height:0}
+ .bar{height:56px;padding:0 14px}
+ #took{display:none}
+ .side{border-right:0;border-bottom:1px solid var(--line);padding:16px 14px}
+ fieldset{margin-bottom:16px}
  .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
- .role span{height:100%;padding:12px 8px;gap:8px;font-size:12px}
- .id{padding-bottom:16px}.id .cap{padding-top:16px}
- #uid{font-size:16px}
- #thread{overflow:visible;padding:24px 16px;min-height:40vh}
- .you{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}
- .dock{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px 8px}
- .foot{flex-direction:column;gap:8px}
+ .role span{height:100%;padding:8px;font-size:13px;line-height:1.35}
+ #thread{overflow:visible;padding:22px 14px}
+ .dock{position:sticky;bottom:0;z-index:3;background:var(--ground);border-top:1px solid var(--line);padding:10px 14px 8px}
+ .reply:last-child{margin-bottom:8px}
+ .end{flex-direction:column;align-items:flex-start}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){#tag{display:none}}
 </style>
 </head>
-<body class="home">
-<div class="photo" aria-hidden="true"></div>
-<header class="top">
- <h1 class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l6 18H3z"/><path d="M12 7v2.5M12 12v2M12 17v2"/></svg>LaneSure <small>Evidence Desk for motor claims</small></h1>
- <button class="btn" id="reset" type="button">New conversation</button>
-</header>
-<div class="console">
- <div class="bar">
-  <div><span class="conv">Conversation: <b id="cid"></b></span><span class="chip" id="chip">Ready</span></div>
-  <div id="took" hidden>Response time: <b id="ms"></b></div>
+<body>
+<nav class="nav" aria-label="Main">
+ <a class="logo" href="#top">LaneSure<span>.</span></a>
+ <a href="#how">How it works</a><a href="#demo">A claim drawn</a><a href="#material">Material</a><a href="#measures">Measurements</a>
+ <a class="btn" href="#desk">Open the desk</a>
+</nav>
+
+<svg id="tag" viewBox="0 0 300 470" aria-hidden="true">
+ <path d="M150 52C146 22 176 4 198 16s10 34-14 26" fill="none" stroke="#4a5364" stroke-width="2"/>
+ <path d="M62 24H238L288 78V462H12V78Z" fill="#f8f3e8" stroke="#141c2b" stroke-opacity=".45"/>
+ <circle cx="150" cy="58" r="17" fill="none" stroke="#141c2b" stroke-opacity=".55" stroke-width="5"/><circle cx="150" cy="58" r="9" fill="#e5ded0"/>
+ <g font-family="'Courier Prime','Courier New',monospace" font-size="11" letter-spacing=".9" fill="#4a5364">
+  <text x="34" y="116">EVIDENCE</text><text x="266" y="116" text-anchor="end">WORDING V4</text>
+  <text x="34" y="186">CLAIM</text><text x="34" y="252">SOURCE</text><text x="34" y="344">PAYABLE, ESTIMATED</text>
+  <g fill="#141c2b" font-size="13" letter-spacing="0"><text x="34" y="208" font-size="17">CL-26-0004802</text><text x="34" y="274">Policy Wording Private Car v4</text><text x="34" y="294">clauses C3-C8; Schedules A, B</text></g>
+ </g>
+ <path d="M34 128H266M34 224H266M34 314H266" stroke="#141c2b" stroke-opacity=".2"/>
+ <text x="34" y="158" font-family="Newsreader,Georgia,serif" font-size="27" font-weight="500" fill="#141c2b">LaneSure<tspan fill="#2c4a8f">.</tspan></text>
+ <text x="32" y="392" font-family="Newsreader,Georgia,serif" font-size="48" font-weight="500" letter-spacing="-1" fill="#141c2b">₹35,970</text>
+ <g transform="rotate(-7 190 428)" fill="none" stroke="#2c4a8f" stroke-width="1.5"><path d="M112 412H268V440H112Z"/><text x="190" y="430" text-anchor="middle" font-family="'Courier Prime','Courier New',monospace" font-size="11" letter-spacing="1" fill="#2c4a8f" stroke="none">SUBJECT TO APPROVAL</text></g>
+</svg>
+
+<section class="hero" id="top">
+ <div class="copy up">
+  <p class="lab">Evidence desk for motor claims</p>
+  <h1>Claim answers, tied to <em>the clause they came from.</em></h1>
+  <p class="lede">Ask about a claim, a policy or a garage. LaneSure checks who is asking, reads the wording in force, does the arithmetic and lists its sources.</p>
+  <div class="btns"><a class="btn main" href="#desk">Ask a question</a><a class="btn" href="#demo">See a claim drawn</a></div>
  </div>
+ <div class="specs lab up"><span>88 documents indexed</span><span>9 record tables</span><span>3 policy wordings</span><span>Claims are read-only</span></div>
+ <div class="word" aria-hidden="true"></div>
+</section>
+
+<section class="argue" id="how"><div class="two">
+ <div class="up rv"><h2>An answer you cannot check is <em>only an opinion.</em></h2><p class="lede">A claims desk works from wordings, circulars and records that change and sometimes disagree. Each answer has to show which of them it used.</p></div>
+ <div class="rows up rv">
+  <div class="row"><span class="lab">Identity</span><p>Role and ownership are checked before any claim detail is shown.</p><b>First</b></div>
+  <div class="row"><span class="lab">Wording</span><p>The policy start date decides which wording governs a claim.</p><b>v3, v4 or v5</b></div>
+  <div class="row"><span class="lab">Arithmetic</span><p>Payable amounts are calculated from the claim items and the rate schedules.</p><b>In code</b></div>
+  <div class="row"><span class="lab">Doubt</span><p>When the evidence does not settle a question, the desk says so.</p><b>Not guessed</b></div>
+  <div class="row"><span class="lab">Limits</span><p>It cannot approve, reject or alter a claim.</p><b>Read-only</b></div>
+ </div>
+</div></section>
+
+<section class="demo alt" id="demo"><div class="up">
+ <div class="rv"><h2>One claim, drawn from <em>parts to payable.</em></h2><p class="lede">The line starts at the parts bill. Depreciation and deductibles pull it down, labour and consumables lift it, and it ends at the estimate. All four claims share one scale, which starts at ₹20,000.</p></div>
+ <div class="picks" id="picks" role="group" aria-label="Choose a claim"></div>
+ <div class="panel">
+  <div class="plot" tabindex="0" role="group" aria-label="Payable calculation, scrolls sideways on small screens"><svg viewBox="0 0 1000 330" role="img" aria-labelledby="plotName"><title id="plotName"></title><path id="line"/><g id="marks"></g></svg></div>
+  <dl class="facts" aria-live="polite"><div><dt class="lab">Payable</dt><dd id="fPay"></dd></div><div><dt class="lab">Taken off</dt><dd id="fOff"></dd></div><div><dt class="lab">Wording</dt><dd id="fVer"></dd></div></dl>
+ </div>
+ <div class="btns"><button class="btn" type="button" id="askThis">Ask the desk about this claim</button></div>
+</div></section>
+
+<section class="desk" id="desk" aria-label="Claims desk"><div class="console up">
+ <div class="bar"><h2>The desk</h2><span class="lab" id="took" hidden></span><button class="btn" id="reset" type="button">New conversation</button></div>
  <aside class="side" aria-label="Who is asking">
-  <fieldset><legend class="cap">I am a</legend><div class="roles">
+  <fieldset><legend class="lab">I am a</legend><div class="roles">
    <label class="role"><input type="radio" name="role" value="customer"><span>Customer</span></label>
    <label class="role"><input type="radio" name="role" value="claims_executive" checked><span>Claims executive</span></label>
    <label class="role"><input type="radio" name="role" value="claims_manager"><span>Claims manager</span></label>
   </div></fieldset>
-  <div class="id"><label class="cap" for="uid">User ID</label><input id="uid" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="uidHint"><p class="hint" id="uidHint"></p></div>
+  <label class="lab" for="uid">User ID</label><input id="uid" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="uidHint"><p class="hint" id="uidHint"></p>
  </aside>
- <main>
+ <div class="work">
   <div id="thread"><div id="log"></div></div>
   <div class="dock">
    <form id="form">
     <textarea id="q" rows="1" maxlength="2000" aria-label="Your question" placeholder="Ask about a claim or policy"></textarea>
-    <button id="mic" type="button">Speak</button>
-    <button class="btn" id="ask" type="submit">Ask</button>
+    <button class="btn" id="mic" type="button">Speak</button>
+    <button class="btn main" id="ask" type="submit">Ask</button>
    </form>
    <p id="status" aria-live="polite"></p>
   </div>
- </main>
-</div>
-<footer class="foot">
- <p>Demo with synthetic data. There is no login, so any ID can be typed here.</p>
- <div class="sys">System status: <b id="sys">Checking</b></div>
-</footer>
+ </div>
+</div></section>
+
+<section class="alt" id="material"><div class="two up">
+ <div class="rv"><h2>Made from <em>the issued paper,</em> not the drafts.</h2><p class="lede">The general index holds issued documents only. Drafts, archived papers and other insurers' brochures are left out of it.</p></div>
+ <div class="rows rv">
+  <div class="row"><span class="lab">Wordings</span><p>Private Car policy wordings v3, v4 and v5.</p><b>3</b></div>
+  <div class="row"><span class="lab">Circulars</span><p>Claims circulars from 2025 and 2026, scans included.</p><b>25</b></div>
+  <div class="row"><span class="lab">Bulletins</span><p>Weekly bulletins, January to December 2026.</p><b>50</b></div>
+  <div class="row"><span class="lab">Scans</span><p>Text extracts, each tied to its original file by SHA-256.</p><b>8</b></div>
+  <div class="row"><span class="lab">Records</span><p>Claims, items, policies, customers, garages, payments, surveys, grievances and staff.</p><b>9 tables</b></div>
+ </div>
+</div></section>
+
+<section id="measures"><div class="up">
+ <div class="rv"><h2>Measured, <em>including the misses.</em></h2><p class="lede">Scores come from local runs on the supplied synthetic data. They do not predict results on unseen questions.</p></div>
+ <div class="rows rv gap">
+  <div class="row"><span class="lab">Policies</span><p>Policy records the desk can read.</p><b>3,000</b></div>
+  <div class="row"><span class="lab">Claims</span><p>Claim records the desk can read.</p><b>1,150</b></div>
+  <div class="row"><span class="lab">Passages</span><p>Clauses, sections and rate rows in the search index.</p><b id="chunks">556</b></div>
+  <div class="row"><span class="lab">Scenarios</span><p>Official automated scenarios handled. The miss is an audio complaint with no verified transcript.</p><b>43 of 44</b></div>
+  <div class="row"><span class="lab">Points</span><p>Official automated score.</p><b>106 of 110</b></div>
+  <div class="row"><span class="lab">Retrieval</span><p>Right source in the top five, on our own ten-question set.</p><b>80%</b></div>
+ </div>
+</div></section>
+
+<section class="close">
+ <div class="end up"><div class="rv"><h2>Ask it something <em>you can check.</em></h2><p class="lede">Demo with synthetic data. There is no login, so any ID can be typed at the desk. Amounts are estimates, subject to approval.</p></div>
+ <div class="btns"><a class="btn main" href="#desk">Open the desk</a><a class="btn" href="/docs">API reference</a></div></div>
+ <div class="foot lab up"><span>LaneSure Evidence Desk</span><span>System status: <span id="sys">checking</span></span></div>
+ <div class="word" aria-hidden="true"></div>
+</section>
+
 <script>
 const el=id=>document.getElementById(id);
 const HINT='Amounts are estimates, subject to approval. Claims cannot be changed here.';
@@ -178,42 +294,41 @@ const newId=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random
 const role=()=>document.querySelector('input[name=role]:checked').value;
 function make(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
 function status(t){el('status').textContent=t||HINT}
-// Chip and timing in the console bar always describe the latest question
-function state(label,kind,ms){const c=el('chip');c.className='chip '+(kind||'');c.textContent=label;el('took').hidden=ms==null;if(ms!=null)el('ms').textContent=ms+'ms'}
-const ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>';
 function fit(){const q=el('q');q.style.height='auto';q.style.height=q.scrollHeight+'px'}
+// The thread scrolls inside the desk on wide screens and with the page on small ones
+function bring(you){const t=el('thread');if(getComputedStyle(t).overflowY==='auto')t.scrollTop=you.offsetTop-20;else you.scrollIntoView({block:'start'})}
 function fresh(){
- conv=newId();turn++;el('ask').disabled=false;status();state('Ready');
- document.body.classList.add('home');el('cid').textContent=conv.slice(0,8);
+ conv=newId();turn++;el('ask').disabled=false;status();el('took').hidden=true;
  if('speechSynthesis'in window)speechSynthesis.cancel();
  const w=make('div','welcome');
- w.append(make('h2','','What do you need to know?'),make('p','','Every answer lists the policy clause or record it came from. Pick a question to start, or type your own.'));
+ w.append(make('h3','','What do you need to know?'),make('p','','Every answer lists the policy clause or record it came from. Pick a question to start, or type your own.'));
  const list=make('div','exs');
- ROLES[role()].examples.forEach(t=>{const b=make('button','ex',t);b.type='button';b.insertAdjacentHTML('beforeend',ARROW);b.onclick=()=>send(t);list.append(b)});
+ ROLES[role()].examples.forEach(t=>{const b=make('button','ex',t);b.type='button';b.onclick=()=>send(t);list.append(b)});
  w.append(list);el('log').replaceChildren(w);
 }
 function setRole(){const r=ROLES[role()];el('uid').value=r.uid;el('uidHint').textContent=r.hint;fresh()}
-function show(box,kind,label,text,ms){box.replaceChildren(make('div','chip '+kind,label),make('p','text',text));state(label,kind,ms)}
+function show(box,kind,label,text){box.replaceChildren(make('div','state '+kind,label),make('p','text',text))}
 async function send(text){
  text=text.trim();if(!text||el('ask').disabled)return;
  const uid=el('uid').value.trim().toUpperCase();el('uid').value=uid;
  if(!ROLES[role()].ok.test(uid)){status('Check the user ID. Expected: '+ROLES[role()].hint+'.');el('uid').focus();return}
  const mine=++turn,log=el('log');
- log.querySelector('.welcome')?.remove();document.body.classList.remove('home');
- const you=make('div','you',text),box=make('div','reply');box.append(make('div','chip busy','Checking the evidence…'));state('Checking','busy');
- log.append(you,box);el('q').value='';fit();el('ask').disabled=true;status();you.scrollIntoView({block:'start'});
+ log.querySelector('.welcome')?.remove();
+ const you=make('div','you',text),box=make('div','reply');box.append(make('div','state wait','Checking the evidence…'));
+ log.append(you,box);el('q').value='';fit();el('ask').disabled=true;el('took').hidden=true;status();bring(you);
  const t0=performance.now();
  try{
   const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,user:{id:uid,role:role()},conversation_id:conv})});
   if(!r.ok)throw Error(r.status);
   const a=await r.json();if(mine!==turn)return;
+  el('took').textContent='Answered in '+Math.round(performance.now()-t0)+' ms';el('took').hidden=false;
   const none=a.value==='not_found';
-  show(box,a.refused?'fail':none?'':'pass',a.refused?'Declined':none?'No supported answer':'Answer',a.answer,Math.round(performance.now()-t0));
-  if(a.value!=null&&!none){const t=String(a.value),v=make('p','value'+(t.length<=12?' big':''));v.append(make('span','lab','Value'),make('b','',t));box.append(v)}
+  show(box,a.refused?'stop':none?'none':'',a.refused?'Declined':none?'No supported answer':'Answer',a.answer);
+  if(a.value!=null&&!none){const t=String(a.value),v=make('div','value'+(t.length<=12?' big':''));v.append(make('span','lab','Value'),make('b','',t));box.append(v)}
   if(a.sources?.length){const s=make('div','src'),u=make('ol');s.append(make('div','lab','Sources'));a.sources.forEach(x=>u.append(make('li','',x)));s.append(u);box.append(s)}
   if('speechSynthesis'in window){const b=make('button','read','Read aloud');b.type='button';b.onclick=()=>{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(a.answer))};box.append(b)}
- }catch(e){if(mine===turn){show(box,'fail','Not answered','The server could not be reached or returned an error. Check that the app is running, then ask again.');el('q').value=text;fit()}}
- finally{if(mine===turn){el('ask').disabled=false;box.scrollIntoView({block:'nearest'})}}
+ }catch(e){if(mine===turn){show(box,'stop','Not answered','The server could not be reached or returned an error. Check that the app is running, then ask again.');el('q').value=text;fit()}}
+ finally{if(mine===turn){el('ask').disabled=false;bring(you)}}
 }
 document.querySelectorAll('input[name=role]').forEach(r=>r.onchange=setRole);
 el('uid').onchange=()=>{el('uid').value=el('uid').value.trim().toUpperCase();fresh()};
@@ -229,8 +344,73 @@ el('mic').onclick=()=>{
  r.onerror=e=>status('Microphone unavailable: '+e.error);
  r.start();status('Listening…');
 };
-fetch('/health').then(r=>r.ok?r.json():Promise.reject()).then(h=>{if(h.status!=='ok')throw 0;el('sys').textContent='Operational';el('sys').className='ok'}).catch(()=>el('sys').textContent='Unavailable');
+fetch('/health').then(r=>r.ok?r.json():Promise.reject()).then(h=>{el('sys').textContent=h.status==='ok'?'operational':h.status;if(h.indexed_chunks)el('chunks').textContent=h.indexed_chunks.toLocaleString('en-IN')}).catch(()=>el('sys').textContent='unavailable');
 setRole();
+
+/* ---- Page furniture ---- */
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(motion)document.documentElement.classList.add('motion');
+document.querySelectorAll('.word').forEach(w=>[...'LaneSure'].forEach(c=>w.append(make('span','',c))));
+
+/* Demonstration. Figures are the desk's own answers for these claims:
+   parts, depreciation, labour, consumables, compulsory and voluntary deductible. */
+const CLAIMS=[
+ {name:'Standard repair',no:'CL-26-0004802',ver:4,n:[37500,-6030,6000,0,-1500,0]},
+ {name:'Every line in play',no:'CL-26-0005000',ver:4,n:[32500,-10440,6300,4800,-2500,-2500]},
+ {name:'No depreciation',no:'CL-26-0005496',ver:3,n:[34000,0,6400,4500,-1000,0]},
+ {name:'Wording v5',no:'CL-26-0003849',ver:5,n:[46900,-18760,8300,0,-1500,0]}
+];
+const STEPS=['Parts','Depreciation','Labour','Consumables','Compulsory','Voluntary','Payable'],line=el('line'),rs=n=>'₹'+Math.abs(n).toLocaleString('en-IN');
+let picked=CLAIMS[0],drawn=!motion;
+function draw(){
+ const len=line.getTotalLength();line.style.transition='none';line.style.strokeDasharray=len;line.style.strokeDashoffset=drawn?0:len;
+ if(drawn&&motion){line.style.strokeDashoffset=len;line.getBoundingClientRect();line.style.transition='stroke-dashoffset 2s cubic-bezier(.45,.05,.3,1)';line.style.strokeDashoffset=0}
+}
+function pick(c){
+ picked=c;const y=v=>272-(v-20000)/28000*215,marks=el('marks');marks.replaceChildren();
+ const put=(x,yy,t,cls)=>{const n=document.createElementNS('http://www.w3.org/2000/svg','text');n.setAttribute('x',x);n.setAttribute('y',yy);if(cls)n.setAttribute('class',cls);n.textContent=t;marks.append(n)};
+ let sum=0,d='';
+ STEPS.forEach((s,i)=>{const x=20+i*137,last=i===6;if(!last)sum+=c.n[i];
+  d+=i?`V${y(sum)}H${x+137}`:`M${x} ${y(sum)}H${x+137}`;
+  put(x+68,312,s);put(x+68,y(sum)-(last?14:12),last?rs(sum):(i&&c.n[i]?(c.n[i]<0?'−':'+'):'')+rs(c.n[i]),last?'total':'n')});
+ line.setAttribute('d',d);
+ el('plotName').textContent=`Claim ${c.no}: `+STEPS.slice(0,6).map((s,i)=>`${s} ${c.n[i]<0?'minus ':''}${rs(c.n[i])}`).join(', ')+`. Payable ${rs(sum)}.`;
+ el('fPay').textContent=rs(sum);el('fOff').textContent=rs(c.n[1]+c.n[4]+c.n[5]);el('fVer').textContent='v'+c.ver;
+ [...el('picks').children].forEach((b,i)=>b.setAttribute('aria-pressed',CLAIMS[i]===c));draw();
+}
+CLAIMS.forEach(c=>{const b=make('button','btn',c.name);b.type='button';b.onclick=()=>{drawn=true;pick(c)};el('picks').append(b)});
+pick(picked);
+el('askThis').onclick=()=>{
+ if(role()==='customer'){document.querySelector('input[value=claims_executive]').checked=true;setRole()}
+ el('desk').scrollIntoView();send(`Work out the payable amount on claim ${picked.no} under the policy terms.`)};
+
+if(motion){
+ // Entry reveals and the first drawing fire once
+ const once=(nodes,fn,opt)=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fn(e.target)}}),opt);nodes.forEach(n=>io.observe(n))};
+ once(document.querySelectorAll('.rv'),n=>n.classList.add('in'),{threshold:.12});
+ once([document.querySelector('.plot')],()=>{if(!drawn){drawn=true;draw()}},{threshold:.4});
+ // Traveller and wordmark follow scroll position, so both reverse.
+ // Stops: scroll position, then centre x and y (% of viewport), rotation, scale, opacity.
+ const tag=el('tag'),letters=[...document.querySelectorAll('.hero .word span')];let stops,queued;
+ const top=id=>el(id).getBoundingClientRect().top+scrollY-58;
+ function plan(){
+  const vh=innerHeight,how=top('how'),demo=top('demo'),desk=top('desk');
+  stops=innerWidth<=800?[[0,74,64,9,.36,1],[how*.75,84,30,-10,.3,0]]
+   :[[0,77,38,8,.9,1],[how,23,73,-9,.66,1],[demo,86,25,7,.46,1],[Math.max(demo+1,desk-vh*.7),92,12,16,.4,0]];
+  move();
+ }
+ function move(){
+  queued=0;const s=scrollY;let i=0;while(i<stops.length-2&&s>stops[i+1][0])i++;
+  const a=stops[i],b=stops[i+1],t=Math.min(1,Math.max(0,(s-a[0])/(b[0]-a[0]))),k=t*t*(3-2*t),[,x,y,r,z,o]=a.map((v,j)=>v+(b[j]-v)*k);
+  tag.style.transform=`translate(${x}vw,${y}vh) translate(-50%,-50%) rotate(${r}deg) scale(${z})`;
+  tag.style.opacity=o;tag.style.visibility=o<.01?'hidden':'visible';
+  const p=Math.min(1,s/innerHeight);letters.forEach((l,j)=>l.style.transform=`translate(${(j-3.5)*p*5}vw,${p*.35}em)`);
+ }
+ const queue=()=>{queued=queued||requestAnimationFrame(move)};
+ addEventListener('scroll',queue,{passive:true});addEventListener('resize',plan);
+ // Section positions shift when fonts arrive or the conversation grows
+ new ResizeObserver(plan).observe(document.body);plan();
+}
 </script>
 </body>
 </html>
